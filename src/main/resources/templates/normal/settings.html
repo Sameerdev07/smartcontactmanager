@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{normal/base::layout(~{::section})}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+</head>
+
+<body>
+    <section>
+
+        <!-- <h1>This is settings tab</h1> -->
+
+        <div th:if="${session.message}" class="alert text-center" role="alert">
+
+            <span th:text="${session.message}"></span>
+
+        </div>
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-12">
+
+                    <div class="card">
+
+                        <div class="card-body">
+                            <h3 class="my-3">Change Password</h3>
+
+                            <form th:action="@{/user/change-password}" method="post">
+                                <!-- Old password field -->
+                                <div class="form-group">
+                                    <label for="password">Old Password:</label>
+                                    <input name="oldPassword" type="password" class="form-control"
+                                        placeholder="Enter old password">
+                                </div>
+
+                                <!-- New password -->
+                                <div class="form-group">
+                                    <label for="password">New Password:</label>
+                                    <input name="newPassword" type="password" class="form-control"
+                                        placeholder="Enter new password">
+                                </div>
+
+                                <!-- button field -->
+                                <div class="container text-center">
+                                    <button type="submit" class="btn btn-success">Change</button>
+                                    <button type="reset" class="btn btn-warning">Reset</button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <script>
+            $(document).ready(() => {
+                $(".item").removeClass("active")
+                $('#settings-link').addClass("active")
+            });
+        </script>
+
+    </section>
+</body>
+
+</html>
